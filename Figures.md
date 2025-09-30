@@ -22,7 +22,6 @@ Figures are implemented in `src/figures/` with the following layered design:
   * Single-source (`getDataUrl`) and multi-source (`getDataUrls`) data streams.
   * Automatic polling based on `updateFrequency`.
   * Error handling and retry buttons.
-  * Transition between sync/async fetch modes.
 
 * **`Table`** (extends `Figure`)
   Base class for tabular displays. Override `render()` with custom table logic.
@@ -32,7 +31,7 @@ Figures are implemented in `src/figures/` with the following layered design:
 
   * `initPlot(data)` for initial layout/data.
   * `updatePlot(data)` for incremental updates.
-  * Automatic revision control to keep Plotly interactive state (zoom/pan).
+  * Automatic revision control to preserve interactive state (zoom/pan).
 
 * **Custom Figures**
   Extend one of the above to create specialized components (e.g. `Label`, waveform traces, histograms).
@@ -198,21 +197,17 @@ export default class SinePlot extends Plot {
 
 ---
 
-## Multi-Source Data and Syncing
+## Multi-Source Figures
 
-Figures can subscribe to multiple coordinated data sources by overriding `getDataUrls()` in their class.
+Some figures need to combine multiple backend sources into a single visualization.
+To enable this, override `getDataUrls()` instead of `getDataUrl()`:
 
-### How it works
+* **Single source** → `Figure` uses `subscribe(url, ...)`.
+* **Multi source** → `Figure` uses `subscribeMultiple([urls], ...)`.
 
-* **Single source** → `Figure` uses `getDataUrl()` and subscribes with `DataFetchManager.subscribe(url, frequency, callback)`.
-* **Multi source** → `Figure` uses `getDataUrls()` and subscribes with `DataFetchManager.subscribeMultiple(urls, frequency, callback)`.
+The manager delivers a `dataMap` (URL → data) and `errorMap` (URL → error). The figure can then decide how to combine them.
 
-The manager guarantees that:
-
-* **Sync mode (`setMode('sync')`)** – All subscribers to a URL share a single fetch loop. Fetching occurs at the fastest required frequency. Callbacks are only triggered when all requested sources have data or errors, ensuring coordinated updates.
-* **Async mode (`setMode('async')`)** – Each subscriber gets its own interval. More HTTP requests, but precise per-figure timing. Useful for independent update rates.
-
-### Example: Multi-source Figure
+### Example: Multi-Source Plot
 
 ```jsx
 import Plot from './Plot';
@@ -240,7 +235,36 @@ export default class DualSourcePlot extends Plot {
 }
 ```
 
-In sync mode, both sources update together; in async mode, updates arrive independently.
+---
+
+## Sync vs Async Fetch Modes
+
+The **`DataFetchManager`** supports two global modes, which apply to **all figures on a tab** (single-source and multi-source alike):
+
+* **Sync mode (default)**
+
+  * Each unique URL is fetched on a **shared interval**.
+  * Interval is chosen as the fastest required update rate across subscribers.
+  * Ensures coordinated updates — useful when multiple figures should refresh in lockstep.
+  * Reduces HTTP load (one fetch per URL per interval).
+
+* **Async mode**
+
+  * Each subscriber manages its **own interval**.
+  * Allows figures to update at precise individual rates.
+  * Can generate more HTTP requests if multiple figures share the same URL.
+
+Switching modes is global:
+
+```js
+dataFetchManager.setMode('sync');   // coordinated updates
+dataFetchManager.setMode('async');  // independent updates
+```
+
+Use **sync** when figures on a tab should remain aligned in time (e.g. comparing related signals).
+Use **async** when figures have independent needs or very different update frequencies.
+
+By default there is a sync/desync toggle on the sidebar. Allowing the user to control this function. This may not be ideal in some use cases, as async mode can put unnecessary stress on the backend server (though, it can be argued it is the backend server's job to throttle clients like this).
 
 ---
 
@@ -252,6 +276,9 @@ In sync mode, both sources update together; in async mode, updates arrive indepe
 
 ---
 
-This reflects the current state of the system: `BaseFigure` as the strict settings foundation, `Figure` as the subscription layer, and `Table`/`Plot` as common visual specializations. Multi-source and sync/async behavior are built into the `DataFetchManager` and available transparently to all figures.
+This structure makes it clear:
+
+* **Multi-source figures** combine data from multiple URLs.
+* **Sync/Async modes** control how all figures on a tab are updated and fetched.
 
 ---
