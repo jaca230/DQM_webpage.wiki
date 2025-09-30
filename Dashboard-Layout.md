@@ -58,8 +58,3 @@ This ensures the app starts with a working configuration even if no prior layout
 
 ---
 
-## Next Steps
-
-* See [Figures](./Figures) for details on available figure types.
-* See [UI Tutorial](./UI-Tutorial) for a step-by-step guide to interacting with the dashboard.
-
