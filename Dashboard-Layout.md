@@ -1,12 +1,14 @@
+
 # Dashboard Layout
 
-The **Dashboard** is the central interface of the DQM Webpage Frontend. It organizes figures into tabs, arranges them in a grid, and persists the layout between sessions.
+The **Dashboard** is the central interface of the DQM Webpage Frontend. It manages tabs, figures, and layout persistence using a modular set of managers and services.
 
 ---
 
 ## Tabs
 
-* Multiple tabs allow grouping figures by topic or experiment.
+* Tabs are managed by the **`TabManager`** (`src/components/Dashboard/TabManager.jsx`).
+* They allow grouping figures by topic or experiment.
 * Tabs can be **added**, **renamed**, and **deleted**.
 * At least one tab must always exist.
 
@@ -14,47 +16,60 @@ The **Dashboard** is the central interface of the DQM Webpage Frontend. It organ
 
 ## Figures
 
-* Figures are visual components such as plots, tables, or custom figures.
-* Each figure has a **title**, **settings**, and a defined **type**.
-* Titles can be edited in place by double-clicking.
-* Settings are accessible through the figure’s settings menu.
+* Figures are defined and rendered by the **`FigureManager`** (`src/components/Dashboard/FigureManager.jsx`).
+* A figure can be a plot, table, or any registered custom component.
+* Each figure has:
+
+  * a **title** (editable in place by double-clicking),
+  * a **type** (plugin-defined),
+  * and a **settings schema**.
+* Settings are exposed through the figure’s settings menu, powered by the plugin system (`src/plugins/`).
 
 ---
 
 ## Grid Management
 
-Figures live in a **draggable, resizable grid**:
+* The dashboard arranges figures using a **draggable, resizable grid** (implemented in `FigureGrid.jsx` / `FigureTile.jsx`).
+* Actions:
 
-* Drag a figure tile to reposition it.
-* Resize a figure by selecting it and adjusting handles on the border.
-* Rotate figures if needed.
-* Selected figures are highlighted and can be deleted from the grid.
+  * Drag tiles to reposition figures.
+  * Resize tiles using border handles.
+  * Rotate or delete selected figures.
+* Selected figures are highlighted for clarity.
 
 ---
 
 ## Layout Persistence
 
-The dashboard automatically saves your current layout and restores it when the page is reloaded.
+Persistence is handled by the **`StorageManager`** (`src/services/StorageManager.js`):
 
-Additional layout operations:
+* Layout state is saved automatically and restored on reload.
+* Operations:
 
-* **Export Layout**: Save the current layout to a JSON file.
-* **Import Layout**: Load a saved layout from JSON.
-* **Reset Layout**: Restore the default layout.
-* **Clear Layout**: Remove all tabs and figures.
+  * **Export Layout** → save current layout as JSON.
+  * **Import Layout** → load a previously saved JSON layout.
+  * **Reset Layout** → restore the bundled default.
+  * **Clear Layout** → remove all tabs and figures.
 
 ---
 
-## Default Layout Example
+## Default Layout
 
-An example default layout is defined in [`defaultLayout.json`](../src/resources/defaultLayout.json).
-This file specifies:
+* The default layout is defined in [`[src/resources/defaultLayout.json](https://chatgpt.com/g/g-p-68db845deeb0819182a71242b317c151-dqm-webpage/src/resources/defaultLayout.json)`](../src/resources/defaultLayout.json).
+* It specifies:
 
-* Tab names and IDs.
-* [Figures](./Figures) (type, ID, title, settings).
-* Layout (position, width, height, rotation).
+  * tab names and IDs,
+  * figure definitions (type, ID, title, settings),
+  * grid placement (position, width, height, rotation).
+* This ensures new clients start with a working configuration even if no prior layout exists. Server hosts should set this file to an appropriate experiment-specific default.
 
-This ensures the app starts with a working configuration even if no prior layout is saved. This is the initial layout a client will see when connecting for the first time, and should be set accordingly by the server host.
+---
+
+## Plugin Integration
+
+* Figures are extensible through the **plugin system** (`src/plugins/`).
+* Plugins register new figure types with the **`PluginManagementService`** (`src/services/PluginManagementService.js`).
+* This allows experiments to define custom visualizations (e.g. histograms, waveform plots, detector maps).
 
 ---
 
