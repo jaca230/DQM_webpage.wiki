@@ -55,7 +55,7 @@ Persistence is handled by the **`StorageManager`** (`src/services/StorageManager
 
 ## Default Layout
 
-* The default layout is defined in [src/resources/defaultLayout.json](../src/resources/defaultLayout.json).
+* The default layout is defined in `src/resources/defaultLayout.json`
 * It specifies:
   * tab names and IDs,
   * figure definitions (type, ID, title, settings),
