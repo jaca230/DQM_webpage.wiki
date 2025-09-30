@@ -237,34 +237,82 @@ export default class DualSourcePlot extends Plot {
 
 ---
 
-## Sync vs Async Fetch Modes
+Here’s a rewritten section that explains **fetching/updating** as a whole, with the right emphasis:
 
-The **`DataFetchManager`** supports two global modes, which apply to **all figures on a tab** (single-source and multi-source alike):
+---
 
-* **Sync mode (default)**
+## Data Fetching and Updates
 
-  * Each unique URL is fetched on a **shared interval**.
-  * Interval is chosen as the fastest required update rate across subscribers.
-  * Ensures coordinated updates — useful when multiple figures should refresh in lockstep.
-  * Reduces HTTP load (one fetch per URL per interval).
+All figures get their data from the **`DataFetchManager`**, which handles subscriptions, caching, error handling, and refresh intervals. How much of this you need to deal with depends on which base class you extend:
 
-* **Async mode**
+* **Simple plots (`Plot`)**
 
-  * Each subscriber manages its **own interval**.
-  * Allows figures to update at precise individual rates.
-  * Can generate more HTTP requests if multiple figures share the same URL.
+  * Subclasses only need to implement `initPlot(data)` (first render) and `updatePlot(data)` (subsequent updates).
+  * The `Figure` base class (which `Plot` extends) automatically manages data subscriptions, refresh intervals, error states, and retries.
+  * Most figures can stop here — the fetching machinery is abstracted away.
 
-Switching modes is global:
+* **Custom/complex figures (`Figure`)**
+
+  * If you extend directly from `Figure`, you may need to handle the update callbacks yourself (`onDataReceived`, `onMultiDataReceived`, `onDataError`, etc.).
+  * This gives full control when a visualization needs to coordinate multiple sources, synchronize streams, or manage unusual data flow.
+
+---
+
+### How Fetching Works
+
+1. **Subscription**
+
+   * Figures subscribe to one or more URLs with a requested `updateFrequency`.
+   * `DataFetchManager` tracks all subscribers and the URLs they depend on.
+
+2. **Caching**
+
+   * Each URL keeps a cache of the last response (data or error).
+   * New figures get an immediate callback if cached data exists.
+
+3. **Intervals**
+
+   * The manager sets timers to fetch URLs at the required cadence.
+   * Interval strategy depends on the global fetch mode (sync vs async).
+
+4. **Callbacks**
+
+   * Data or errors are pushed back into each figure via `onDataReceived` (single source) or `onMultiDataReceived` (multi source).
+   * Figures decide how to render or combine that data.
+
+5. **Force Updates**
+
+   * Figures can call `refreshData()` to bypass the interval and fetch immediately.
+
+---
+
+### Sync vs Async Modes
+
+The fetch manager supports two global scheduling strategies:
+
+* **Sync Mode (default)**
+
+  * Each unique URL is fetched on **one shared interval**.
+  * Interval = the fastest requested update rate across all subscribers.
+  * Ensures coordinated updates when multiple figures depend on the same data.
+  * Reduces backend load (one request per URL per interval).
+  * Some figures may receive updates more often than they asked for.
+
+* **Async Mode**
+
+  * Each subscriber runs its **own interval**, even if URLs overlap.
+  * Figures update exactly at their requested frequency.
+  * Backend sees more requests if many figures share the same URL.
+  * Figures refresh independently and may appear slightly out of phase.
+
+Switching is global:
 
 ```js
 dataFetchManager.setMode('sync');   // coordinated updates
 dataFetchManager.setMode('async');  // independent updates
 ```
 
-Use **sync** when figures on a tab should remain aligned in time (e.g. comparing related signals).
-Use **async** when figures have independent needs or very different update frequencies.
-
-By default there is a sync/desync toggle on the sidebar. Allowing the user to control this function. This may not be ideal in some use cases, as async mode can put unnecessary stress on the backend server (though, it can be argued it is the backend server's job to throttle clients like this).
+By default, a **sync/desync toggle** is available in the sidebar. Async mode is powerful for testing or unusual workflows, but can put extra load on the backend.
 
 ---
 
@@ -273,12 +321,5 @@ By default there is a sync/desync toggle on the sidebar. Allowing the user to co
 * Figures in `src/figures/` are auto-registered at startup by **FigureRegistry** (`src/services/FigureRegistry.js`).
 * Each must export a default class with unique `name` and `displayName`.
 * Plugins in `src/plugins/` can also contribute new figures via the **PluginManagementService**.
-
----
-
-This structure makes it clear:
-
-* **Multi-source figures** combine data from multiple URLs.
-* **Sync/Async modes** control how all figures on a tab are updated and fetched.
 
 ---
