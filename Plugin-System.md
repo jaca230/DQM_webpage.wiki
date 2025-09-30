@@ -1,7 +1,3 @@
-Understood. Let’s rewrite **page 5: Plugin System** in much more depth, reflecting how your plugin code (e.g. `nalu_plots`) actually works and how the system loads, registers, and manages plugins. Here’s the full, ready-to-paste wiki page:
-
----
-
 # Plugin System
 
 The plugin system allows the DQM Webpage Frontend to be extended dynamically at runtime. Plugins provide new figure types (plots, tables, or other visual components) without modifying the core application code.
