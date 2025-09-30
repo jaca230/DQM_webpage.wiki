@@ -40,7 +40,7 @@ Additional layout operations:
 
 * **Export Layout**: Save the current layout to a JSON file.
 * **Import Layout**: Load a saved layout from JSON.
-* **Reset Layout**: Restore the default layout (`[defaultLayout.json](https://chatgpt.com/g/g-p-68db845deeb0819182a71242b317c151-dqm-webpage/src/resources/defaultLayout.json)`).
+* **Reset Layout**: Restore the default layout.
 * **Clear Layout**: Remove all tabs and figures.
 
 ---
@@ -51,15 +51,15 @@ An example default layout is defined in [`defaultLayout.json`](../src/resources/
 This file specifies:
 
 * Tab names and IDs.
-* [Figures](https://chatgpt.com/g/g-p-68db845deeb0819182a71242b317c151-dqm-webpage/c/Figures) (type, ID, title, settings).
+* [Figures](./Figures) (type, ID, title, settings).
 * Layout (position, width, height, rotation).
 
-This ensures the app starts with a working configuration even if no prior layout is saved.
+This ensures the app starts with a working configuration even if no prior layout is saved. This is the initial layout a client will see when connecting for the first time, and should be set accordingly by the server host.
 
 ---
 
 ## Next Steps
 
 * See [Figures](./Figures) for details on available figure types.
-* See [[UI Tutorial](https://chatgpt.com/g/g-p-68db845deeb0819182a71242b317c151-dqm-webpage/c/UI-Tutorial)](./UI-Tutorial) for a step-by-step guide to interacting with the dashboard.
+* See [UI Tutorial](./UI-Tutorial) for a step-by-step guide to interacting with the dashboard.
 
