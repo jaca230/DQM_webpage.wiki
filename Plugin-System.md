@@ -1,84 +1,70 @@
+Understood. Let’s rewrite **page 5: Plugin System** in much more depth, reflecting how your plugin code (e.g. `nalu_plots`) actually works and how the system loads, registers, and manages plugins. Here’s the full, ready-to-paste wiki page:
+
+---
+
 # Plugin System
 
-The **plugin system** allows the DQM Webpage Frontend to be extended dynamically at runtime. Plugins can provide new figure types without modifying the core application code.
+The plugin system allows the DQM Webpage Frontend to be extended dynamically at runtime. Plugins provide new figure types (plots, tables, or other visual components) without modifying the core application code.
 
 ---
 
 ## Concept
 
-* A **plugin** is a JavaScript bundle (usually built with Rollup + Babel) that exports a registration function.
-* When loaded, the plugin registers one or more figures with the global `FigureRegistry`.
-* Plugins can be added, removed, imported, exported, and reset through the UI (Sidebar).
+* A **plugin** is a self-contained JavaScript bundle that exports a registration function.
+* When the plugin is loaded, this function is executed with access to:
+
+  * The **global figure registry**, so it can register new figures.
+  * The **base classes** (`Figure`, `Plot`, `Table`, `StaticFigure`, `SettingTypes`).
+* Once registered, these new figures become available in the **Sidebar** for adding to dashboards.
+* Plugins are designed to be developed and published independently of the main repository.
 
 ---
 
-## Loading Methods
+## Plugin Structure
 
-Plugins can be loaded using different strategies:
+A typical plugin repository looks like:
 
-* **ES Module (`ES`)** – Load the bundle as a JavaScript module.
-* **Eval (`eval`)** – Evaluate the bundle directly in the browser (requires global `PluginRegister`).
-* **Script (`script`)** – Inject the bundle as a `<script>` tag (legacy, less reliable).
-
-The recommended method is **ES Module**.
-
----
-
-## Default Plugins
-
-The app ships with a set of **default plugins** listed in [`[defaultPlugins.json](https://chatgpt.com/g/g-p-68db845deeb0819182a71242b317c151-dqm-webpage/src/resources/defaultPlugins.json)`](../src/resources/defaultPlugins.json).
-These are loaded automatically at startup if `loadOnStartup: true`.
-
-Example entry:
-
-```json
-{
-  "id": "plugin_12345",
-  "name": "Example Plugin",
-  "url": "https://cdn.jsdelivr.net/gh/username/my-plugin@v1.0.0/dist/plugin.es.js",
-  "description": "Custom figures",
-  "loaded": false,
-  "loadOnStartup": true,
-  "loadMethod": "ES"
-}
+```
+my-figure-plugin/
+├── figures/               # Figure definitions (React classes/factories)
+│   ├── MyPlot.jsx
+│   ├── MyTable.jsx
+│   └── MyLabel.jsx
+├── dist/                  # Compiled bundles (auto-generated)
+│   ├── plugin.es.js       # ES module bundle
+│   └── plugin.iife.js     # IIFE bundle (eval/script loading)
+├── index.js               # Plugin entry point
+├── rollup.config.mjs      # Build configuration
+├── package.json
+└── README.md
 ```
 
----
+**Key points:**
 
-## Plugin Management
-
-Plugins can be managed from the **Sidebar**:
-
-* **Add Plugin** – Open the registration modal and provide a URL, name, and description.
-* **Manage Plugins** – Open the management modal to load, remove, reset, export, or import plugins.
-* **Export Plugins** – Save the current plugin list to JSON.
-* **Import Plugins** – Load plugins from a JSON file.
-* **Reset Plugins** – Restore the defaults from `defaultPlugins.json`.
-* **Clear Plugins** – Remove all plugins (figures remain available until page reload).
+* Each figure is defined in `figures/` as a factory function that returns a class extending from a base figure (`Plot`, `Table`, etc.).
+* `index.js` gathers these figures and registers them.
+* Bundles in `dist/` are built using **Rollup** and published for use by the frontend.
 
 ---
 
 ## Registration Function
 
-A plugin must export a **default function** that takes two arguments:
-
-* `registry` – The global figure registry.
-* `baseClasses` – Core classes available to extend (`Figure`, `Plot`, `Table`, `StaticFigure`, `SettingTypes`).
-
-Example `index.js` inside a plugin:
+Each plugin must export a **default function** that receives `{ registry, baseClasses }`:
 
 ```js
 import makeMyPlot from './figures/MyPlot.jsx';
 
 export default function register({ registry, baseClasses }) {
   const { Plot, SettingTypes } = baseClasses;
+
   const MyPlot = makeMyPlot({ Plot, SettingTypes });
 
+  // Register with the global figure registry
   registry.register(MyPlot.name, MyPlot);
 }
 ```
 
-If using the `eval` or `script` method, the function must also be exposed globally:
+If loaded via `eval` or `script` injection, the function must also be exposed globally:
 
 ```js
 if (typeof window !== 'undefined') {
@@ -88,41 +74,156 @@ if (typeof window !== 'undefined') {
 
 ---
 
-## Building a Plugin
+## Example: Nalu Plots Plugin
 
-Typical workflow:
+The [`[nalu_plots](https://chatgpt.com/g/g-p-68db845deeb0819182a71242b317c151-dqm-webpage/frontend_figure_plugins/nalu_plots)`](../frontend_figure_plugins/nalu_plots) plugin defines multiple figures, each built as a factory function:
 
-1. **Scaffold a project**
-   Initialize with npm or clone an example plugin repo.
+* **`NaluIntegralHistogram`** – Histogram view of integrals from a channel.
+* **`NaluTimingTable`** – Table of timing/throughput metrics.
+* **`NaluTimingTicker`** – Multi-trace scrolling time series.
+* **`NaluWaveformTraces`** – Raw waveform trace per channel.
 
-2. **Write figure factories**
-   Each figure is a function returning a class that extends from a base figure.
+Each file in `figures/` returns a figure class:
 
-3. **Create an index.js**
-   Register all figures with the global registry.
+```js
+// Example: figures/NaluIntegralHistogram.jsx
+export default function makeNaluIntegralHistogram({ Plot, SettingTypes }) {
+  return class NaluIntegralHistogram extends Plot {
+    static displayName = 'Nalu Integral Histogram';
+    static name = 'NaluIntegralHistogram';
 
-4. **Configure Rollup**
-   Build IIFE and ES module bundles.
+    static get settingSchema() {
+      return {
+        ...super.settingSchema,
+        selectedChannel: {
+          type: SettingTypes.INT,
+          default: 0,
+          label: 'Channel #',
+          onChange: 'onUpdateTick',
+        },
+        dataUrl: {
+          type: SettingTypes.STRING,
+          default: 'http://127.0.0.1:8000/api/json_path?...',
+          label: 'Data URL',
+          onChange: 'onUpdateTick',
+          advanced: true,
+        },
+      };
+    }
 
-5. **Publish**
-   Push to GitHub and serve via jsDelivr (e.g. `https://cdn.jsdelivr.net/gh/user/repo@v1/dist/plugin.es.js`).
+    initPlot(raw) {
+      const trace = this.extractPlotData(raw);
+      return { data: trace ? [trace] : [], layout: this.buildLayout(trace) };
+    }
+
+    updatePlot(raw) {
+      const trace = this.extractPlotData(raw);
+      return { data: trace ? [trace] : [], layout: undefined };
+    }
+
+    // Helper methods omitted…
+  };
+}
+```
+
+The `index.js` ties them together:
+
+```js
+import makeNaluIntegralHistogram from './figures/NaluIntegralHistogram.jsx';
+import makeNaluTimingTable from './figures/NaluTimingTable.jsx';
+import makeNaluTimingTicker from './figures/NaluTimingTicker.jsx';
+import makeNaluWaveformTraces from './figures/NaluWaveformTraces.jsx';
+
+export default function register({ registry, baseClasses }) {
+  const { Plot, Table, SettingTypes } = baseClasses;
+
+  registry.register(
+    'NaluIntegralHistogram',
+    makeNaluIntegralHistogram({ Plot, SettingTypes })
+  );
+  registry.register(
+    'NaluTimingTable',
+    makeNaluTimingTable({ Table, SettingTypes })
+  );
+  registry.register(
+    'NaluTimingTicker',
+    makeNaluTimingTicker({ Plot, SettingTypes })
+  );
+  registry.register(
+    'NaluWaveformTraces',
+    makeNaluWaveformTraces({ Plot, SettingTypes })
+  );
+}
+```
 
 ---
 
-## Example Plugin Repo
+## Building the Plugin
 
-See the example plugin:
-[**[DQM_webpage_nalu_plots_plugin](https://github.com/jaca230/DQM_webpage_nalu_plots_plugin)**](https://github.com/jaca230/DQM_webpage_nalu_plots_plugin)
+Plugins are compiled into distributable bundles using **Rollup**:
 
-This demonstrates multiple figures, build configuration, and proper registration.
+* **ES module (`.es.js`)**: Preferred, used for `ES` loading.
+* **IIFE bundle (`.iife.js`)**: Used for `eval` or `script` loading.
+
+Example build script in `package.json`:
+
+```json
+"scripts": {
+  "build": "rollup -c"
+}
+```
+
+Generated bundles are placed in `dist/`.
 
 ---
 
-## Summary
+## Publishing Plugins
 
-* Plugins extend the frontend with new figures at runtime.
-* Managed via Sidebar UI (add, load, reset, export/import).
-* Built with Rollup + Babel and published to a CDN.
-* Register figures using the provided base classes.
+Once built, plugins are pushed to GitHub and served via CDN.
+
+Example CDN URLs with jsDelivr:
+
+* ES Module (Recommended):
+
+  ```
+  https://cdn.jsdelivr.net/gh/username/my-figure-plugin@v1.0.0/dist/plugin.es.js
+  ```
+
+* IIFE (Backup, uses eval which is outdated and unsafe):
+
+  ```
+  https://cdn.jsdelivr.net/gh/username/my-figure-plugin@v1.0.0/dist/plugin.iife.js
+  ```
+
+These URLs are then added through the **Plugin Registration Modal** in the frontend.
 
 ---
+
+## Managing Plugins in the UI
+
+Plugins can be controlled from the **Sidebar**:
+
+* **Add Plugin**: Open the registration modal, provide URL, name, description.
+* **Manage Plugins**: Load, remove, export, import, reset, or clear all.
+* **Export Plugins**: Save plugin list as JSON.
+* **Import Plugins**: Load plugins from JSON.
+* **Reset Plugins**: Restore to `defaultPlugins.json`.
+* **Clear Plugins**: Remove all plugins (figures remain available until reload).
+
+Internally, plugin state is tracked by the `PluginManagementService`, which uses the `PluginLoader` to handle fetch, registration, errors, and fallbacks.
+
+---
+
+## Loading Methods
+
+When loading a plugin, the frontend tries one of the following:
+
+* **ES Module (`ES`)**: Create a blob URL, dynamically import the bundle, and call its default export.
+* **Eval (`eval`)**: Evaluate the code and call the global `PluginRegister`.
+* **Script (`script`)**: Inject the code as a `<script>` tag and access `PluginRegister`.
+
+If one method fails, the loader may fall back to another.
+
+---
+
+
