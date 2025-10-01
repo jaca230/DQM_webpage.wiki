@@ -24,10 +24,6 @@ Figures live in `src/figures/` and follow a layered design:
 
 ## Examples
 
-Each base class is demonstrated with one canonical example.
-
----
-
 ### 1. BaseFigure Extension (Label)
 
 ```jsx
