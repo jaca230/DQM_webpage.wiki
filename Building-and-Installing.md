@@ -166,9 +166,9 @@ Once running, both frontend and backend are accessible from the same port:
 
 ---
 
-#### ⚠️ Important
+#### Notes for deployment
 
-* All figure defaults (`dataUrl`) must match the proxied API path (e.g. `/api/...`).
+* All figure defaults (`dataUrl`) should match the proxied API path (e.g. `/api/...`), otherwise the user will have to manually change them for every added figure.
 * If plugins are still pointing to `127.0.0.1:8001` directly, update their defaults.
 
 
