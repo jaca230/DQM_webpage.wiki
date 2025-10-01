@@ -292,13 +292,42 @@ If one method fails, the loader may fall back to another.
 
 ---
 
-## Step-by-Step: Building Your Own Plugin
+# Step-by-Step: Building Your Own Plugin
 
 This tutorial shows how to create a new plugin from scratch, package it with Rollup, and load it into the DQM Webpage frontend.
 
+
+
+
+## 0. Quick Development (No Plugin Needed)
+
+For **rapid iteration or hotfixes**, you don’t need to build a plugin at all:
+
+1. Start the DQM Webpage dev server:
+
+   ```bash
+   cd DQM_webpage/frontend
+   npm start
+   ```
+
+   This launches the dashboard with hot reload.
+
+2. Add a new `.jsx` class directly into `frontend/src/figures/`.
+
+   Example: `src/figures/MyQuickPlot.jsx`.
+
+3. Any figure placed in this folder is **auto-registered** at startup and will appear in the **figure dropdown** in the Sidebar.
+
+This approach is ideal for **fast debugging or prototyping**. Once the figure design stabilizes, you can migrate it into a standalone plugin for reuse, sharing, or versioning. See the [Figures]
+(./Figures) page for more information on making a new figure.
+
 ---
 
-### 1. Prerequisites
+Would you like me to also **add a diagram** showing the two dev paths (direct-in-frontend vs external plugin) so contributors can visually pick the right approach?
+
+---
+
+## 1. Prerequisites
 
 * **Node.js** ≥ 16 and **npm** ≥ 8 installed
 
@@ -311,7 +340,7 @@ This tutorial shows how to create a new plugin from scratch, package it with Rol
 
 ---
 
-### 2. Set Up a Plugin Project
+## 2. Set Up a Plugin Project
 
 You can either start from the template repo or create your own:
 
@@ -337,7 +366,7 @@ You can either start from the template repo or create your own:
 
 ---
 
-### 3. Project Structure
+## 3. Project Structure
 
 A plugin repo should look like:
 
@@ -356,7 +385,7 @@ my-figure-plugin/
 
 ---
 
-### 4. Write a Figure Factory
+## 4. Write a Figure Factory
 
 Figures are defined as factory functions that receive `baseClasses` from the DQM frontend. Example: `figures/MyPlot.jsx`
 
@@ -397,7 +426,7 @@ export default function makeMyPlot({ Plot, SettingTypes }) {
 
 ---
 
-### 5. Register Figures
+## 5. Register Figures
 
 In `index.js`, register your factories with the global registry:
 
@@ -420,7 +449,7 @@ if (typeof window !== 'undefined') {
 
 ---
 
-### 6. Build Bundles
+## 6. Build Bundles
 
 Create `rollup.config.mjs`:
 
@@ -464,7 +493,7 @@ npm run build
 
 ---
 
-### 7. Publish to GitHub
+## 7. Publish to GitHub
 
 ```bash
 git init
@@ -483,7 +512,7 @@ git push origin v1.0.0
 
 ---
 
-### 8. Load Plugin in DQM Webpage
+## 8. Load Plugin in DQM Webpage
 
 Use the **Plugin Management Modal** in the frontend to add your bundle via jsDelivr:
 
@@ -502,7 +531,7 @@ Figures from your plugin (`MyPlot`, `MyTable`, etc.) will now appear in the Side
 
 ---
 
-### 9. Tips
+## 9. Tips
 
 * **Use semantic versioning** in `package.json` (`1.0.0`, `1.1.0`, etc.) to track releases.
 * **Prefer ES module loading**; eval fallback works, but script loading is currently broken.
@@ -511,7 +540,7 @@ Figures from your plugin (`MyPlot`, `MyTable`, etc.) will now appear in the Side
 
 ---
 
-### For a complete working reference, see:
+## For a complete working reference, see:
 
 * [[DQM_webpage_example_plugin](https://github.com/jaca230/DQM_webpage_example_plugin)](https://github.com/jaca230/DQM_webpage_example_plugin) – minimal template
 * [[DQM_webpage_nalu_plots_plugin](https://github.com/jaca230/DQM_webpage_nalu_plots_plugin)](https://github.com/jaca230/DQM_webpage_nalu_plots_plugin) – real experiment figures
