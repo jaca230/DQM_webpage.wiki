@@ -291,3 +291,228 @@ When loading a plugin, the frontend tries one of the following:
 If one method fails, the loader may fall back to another.
 
 ---
+
+## Step-by-Step: Building Your Own Plugin
+
+This tutorial shows how to create a new plugin from scratch, package it with Rollup, and load it into the DQM Webpage frontend.
+
+---
+
+### 1. Prerequisites
+
+* **Node.js** ≥ 16 and **npm** ≥ 8 installed
+
+  ```bash
+  node -v
+  npm -v
+  ```
+* Basic familiarity with React/JSX
+* Optional: knowledge of [[Plotly.js](https://plotly.com/javascript/)](https://plotly.com/javascript/) for building custom plots
+
+---
+
+### 2. Set Up a Plugin Project
+
+You can either start from the template repo or create your own:
+
+* **Option A (recommended): clone the example repo**
+
+  ```bash
+  git clone https://github.com/jaca230/DQM_webpage_example_plugin.git my-figure-plugin
+  cd my-figure-plugin
+  rm -rf .git   # remove history
+  npm install
+  ```
+
+* **Option B: initialize from scratch**
+
+  ```bash
+  mkdir my-figure-plugin
+  cd my-figure-plugin
+  npm init -y
+  npm install react react-dom
+  npm install --save-dev rollup @babel/core @babel/preset-env @babel/preset-react \
+    @rollup/plugin-node-resolve @rollup/plugin-commonjs @rollup/plugin-babel
+  ```
+
+---
+
+### 3. Project Structure
+
+A plugin repo should look like:
+
+```
+my-figure-plugin/
+├── figures/               # Figure factories (React classes)
+│   ├── MyPlot.jsx
+│   ├── MyTable.jsx
+│   └── MyLabel.jsx
+├── dist/                  # Compiled bundles (generated)
+├── index.js               # Plugin registration entrypoint
+├── rollup.config.mjs      # Build config
+├── package.json
+└── README.md
+```
+
+---
+
+### 4. Write a Figure Factory
+
+Figures are defined as factory functions that receive `baseClasses` from the DQM frontend. Example: `figures/MyPlot.jsx`
+
+```jsx
+export default function makeMyPlot({ Plot, SettingTypes }) {
+  return class MyPlot extends Plot {
+    static displayName = 'My Example Plot';
+    static name = 'MyPlot';
+
+    static get settingSchema() {
+      return {
+        ...super.settingSchema,
+        dataUrl: {
+          type: SettingTypes.STRING,
+          default: 'http://localhost/api/my_data',
+          label: 'Data URL',
+          onChange: 'onUpdateTick',
+        },
+      };
+    }
+
+    initPlot(json) {
+      return {
+        data: [{ x: json.time || [], y: json.value || [], type: 'scatter', mode: 'lines' }],
+        layout: { title: 'My Example Plot' },
+      };
+    }
+
+    updatePlot(json) {
+      return {
+        data: [{ x: json.time || [], y: json.value || [], type: 'scatter', mode: 'lines' }],
+        layout: undefined,
+      };
+    }
+  };
+}
+```
+
+---
+
+### 5. Register Figures
+
+In `index.js`, register your factories with the global registry:
+
+```js
+import makeMyPlot from './figures/MyPlot.jsx';
+import makeMyTable from './figures/MyTable.jsx';
+
+export default function register({ registry, baseClasses }) {
+  const { Plot, Table, Figure, BaseFigure, SettingTypes } = baseClasses;
+
+  registry.register('MyPlot', makeMyPlot({ Plot, SettingTypes }));
+  registry.register('MyTable', makeMyTable({ Table, SettingTypes }));
+}
+
+// Required for eval/script loading fallback
+if (typeof window !== 'undefined') {
+  window.PluginRegister = register;
+}
+```
+
+---
+
+### 6. Build Bundles
+
+Create `rollup.config.mjs`:
+
+```js
+import resolve from '@rollup/plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
+import babel from '@rollup/plugin-babel';
+
+const plugins = [
+  resolve(),
+  commonjs(),
+  babel({
+    babelHelpers: 'bundled',
+    presets: ['@babel/preset-env', '@babel/preset-react'],
+    exclude: 'node_modules/**',
+  }),
+];
+
+export default [
+  {
+    input: 'index.js',
+    output: { file: 'dist/plugin.iife.js', format: 'iife', name: 'PluginRegister' },
+    external: ['react', 'react-dom'],
+    globals: { react: 'React', 'react-dom': 'ReactDOM' },
+    plugins,
+  },
+  {
+    input: 'index.js',
+    output: { file: 'dist/plugin.es.js', format: 'es' },
+    external: ['react', 'react-dom'],
+    plugins,
+  },
+];
+```
+
+Build with:
+
+```bash
+npm run build
+```
+
+---
+
+### 7. Publish to GitHub
+
+```bash
+git init
+git add .
+git commit -m "Initial plugin"
+git remote add origin https://github.com/yourusername/my-figure-plugin.git
+git push -u origin main
+```
+
+Optional: tag a version for CDN stability:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+---
+
+### 8. Load Plugin in DQM Webpage
+
+Use the **Plugin Management Modal** in the frontend to add your bundle via jsDelivr:
+
+* Development (latest main):
+
+  ```
+  https://cdn.jsdelivr.net/gh/yourusername/my-figure-plugin@main/dist/plugin.es.js
+  ```
+* Production (recommended, pinned tag):
+
+  ```
+  https://cdn.jsdelivr.net/gh/yourusername/my-figure-plugin@v1.0.0/dist/plugin.es.js
+  ```
+
+Figures from your plugin (`MyPlot`, `MyTable`, etc.) will now appear in the Sidebar.
+
+---
+
+### 9. Tips
+
+* **Use semantic versioning** in `package.json` (`1.0.0`, `1.1.0`, etc.) to track releases.
+* **Prefer ES module loading**; eval fallback works, but script loading is currently broken.
+* **Keep factories small** — put parsing helpers in separate functions for readability.
+* **Debug with console logs** inside your factories to verify data flow.
+
+---
+
+### For a complete working reference, see:
+
+* [[DQM_webpage_example_plugin](https://github.com/jaca230/DQM_webpage_example_plugin)](https://github.com/jaca230/DQM_webpage_example_plugin) – minimal template
+* [[DQM_webpage_nalu_plots_plugin](https://github.com/jaca230/DQM_webpage_nalu_plots_plugin)](https://github.com/jaca230/DQM_webpage_nalu_plots_plugin) – real experiment figures
+
