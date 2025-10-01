@@ -7,7 +7,7 @@ This page walks through the **core UI interactions** of the DQM Webpage frontend
 
 ## 1. Launch the Dashboard
 
-See [Building and Installing Page](./Building-And-Installing) for details on how to start a development server or make a production build for webserver hosting.
+See [building and installing page](./Building-And-Installing) for details on how to start a development server or make a production build for webserver hosting.
 
 <!-- Screenshot: Full dashboard on first launch -->
 
