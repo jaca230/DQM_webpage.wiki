@@ -9,7 +9,8 @@ This page walks through the **core UI interactions** of the DQM Webpage frontend
 
 See [building and installing page](./Building-And-Installing) for details on how to start a development server or make a production build for webserver hosting.
 
-<img width="1901" height="918" alt="image" src="https://github.com/user-attachments/assets/7390d8ce-8948-494e-be00-05eaf1688e0f" />
+<img width="1901" height="918" alt="e8f7728f28a512faa3047de6749003aa" src="https://github.com/user-attachments/assets/67ca7c21-1f0d-4ba5-8554-2b6b9acabee6" />
+
 
 ---
 
