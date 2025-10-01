@@ -7,14 +7,7 @@ This page walks through the **core UI interactions** of the DQM Webpage frontend
 
 ## 1. Launch the Dashboard
 
-Start the frontend:
-
-```bash
-cd DQM_webpage/frontend
-npm start
-```
-
-Then open [http://localhost:3000/](http://localhost:3000) in your browser.
+See [Building and Installing Page](./Building-And-Installing) for details on how to start a development server or make a production build for webserver hosting.
 
 <!-- Screenshot: Full dashboard on first launch -->
 
