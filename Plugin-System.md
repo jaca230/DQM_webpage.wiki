@@ -318,12 +318,7 @@ For **rapid iteration or hotfixes**, you don’t need to build a plugin at all:
 
 3. Any figure placed in this folder is **auto-registered** at startup and will appear in the **figure dropdown** in the Sidebar.
 
-This approach is ideal for **fast debugging or prototyping**. Once the figure design stabilizes, you can migrate it into a standalone plugin for reuse, sharing, or versioning. See the [Figures]
-(./Figures) page for more information on making a new figure.
-
----
-
-Would you like me to also **add a diagram** showing the two dev paths (direct-in-frontend vs external plugin) so contributors can visually pick the right approach?
+This approach is ideal for **fast debugging or prototyping**. Once the figure design stabilizes, you can migrate it into a standalone plugin for reuse, sharing, or versioning. See the [Figures](./Figures) page for more information on making a new figure.
 
 ---
 
@@ -542,6 +537,6 @@ Figures from your plugin (`MyPlot`, `MyTable`, etc.) will now appear in the Side
 
 ## For a complete working reference, see:
 
-* [[DQM_webpage_example_plugin](https://github.com/jaca230/DQM_webpage_example_plugin)](https://github.com/jaca230/DQM_webpage_example_plugin) – minimal template
-* [[DQM_webpage_nalu_plots_plugin](https://github.com/jaca230/DQM_webpage_nalu_plots_plugin)](https://github.com/jaca230/DQM_webpage_nalu_plots_plugin) – real experiment figures
+* [DQM_webpage_example_plugin](https://github.com/jaca230/DQM_webpage_example_plugin) – minimal template
+* [DQM_webpage_nalu_plots_plugin](https://github.com/jaca230/DQM_webpage_nalu_plots_plugin) – real experiment figures
 
