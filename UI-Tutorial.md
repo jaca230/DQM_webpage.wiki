@@ -20,7 +20,8 @@ The Sidebar on the left can be toggled to give more space to the dashboard grid.
 * Click the collapse/expand icon at the top of the Sidebar.
 * When collapsed, only icons remain.
 
-<img width="800" height="385" alt="image" src="https://github.com/user-attachments/assets/0a1bc919-2142-4b53-94fe-cc7df2968231" />
+![ezgif-6cd99fc24338eb](https://github.com/user-attachments/assets/64e59201-9983-4308-8d66-689a0eba1f3a)
+
 
 ---
 
