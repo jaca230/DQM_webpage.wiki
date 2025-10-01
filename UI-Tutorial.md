@@ -114,10 +114,11 @@ Previously exported tabs can be re-imported.
 
 The **entire dashboard layout** (all tabs, figures, and positions) can be exported.
 
-* Open the **Layout menu** in the Sidebar.
-* Click **Export Layout** to download as JSON.
+* Click **Manage Layout** on the sidebar.
+* In the pop-up modal, under **Layout Actions** click **Export Layout**.
+* A JSON file will begin downloading, this file can be shared with other webpage users and imported.
 
-<!-- Screenshot: Export layout modal -->
+![ezgif-7b6b70ad3d9430](https://github.com/user-attachments/assets/e1edfe74-5911-437c-81a4-f1e034bf7966)
 
 ---
 
