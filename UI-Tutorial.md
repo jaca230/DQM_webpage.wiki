@@ -65,13 +65,11 @@ Every tile has a title bar. To rename a figure:
 
 Each figure has customizable settings (data URLs, channel numbers, styles, etc.).
 
-* Hover over the figure tile.
-* Click the gear icon to open the **SettingsMenu**.
+* Click the gear icon in the top left of a figure to open the **SettingsMenu**.
 * Change settings and click Apply.
 
-<!-- Screenshot: Settings menu open -->
+![ezgif-65ad84e983fdc5](https://github.com/user-attachments/assets/0caceae3-4625-4532-9349-5f1c74d08dcf)
 
-<!-- Screenshot: Example of a setting being changed -->
 
 ---
 
@@ -83,19 +81,101 @@ The dashboard supports multiple tabs, managed by the **TabsBar** at the top.
 * To rename a tab: double-click its name.
 * To delete a tab: click the **x** on that tab.
 
-<!-- Screenshot: Multiple tabs visible -->
+---
 
-<!-- Screenshot: Creating a new tab -->
+## 8. Export a Tab
+
+Tabs can be exported individually to share or reuse layouts.
+
+* Open the **Tabs menu** for the current tab.
+* Select **Export Tab** to download the configuration as JSON.
+
+<!-- Screenshot: Export tab modal -->
 
 ---
 
-## 8. Save Your Layout
+## 9. Import a Tab
 
-All changes (figure placement, settings, tab structure) are automatically persisted in your browser’s local storage.
+Previously exported tabs can be re-imported.
 
-* On reload, the same layout is restored.
-* You can also export/import layouts from the Sidebar menu.
+* Open the **Tabs menu**.
+* Select **Import Tab** and choose a JSON file.
+* The tab will be added alongside your current tabs.
+
+<!-- Screenshot: Import tab modal -->
+
+---
+
+## 10. Export Layout
+
+The **entire dashboard layout** (all tabs, figures, and positions) can be exported.
+
+* Open the **Layout menu** in the Sidebar.
+* Click **Export Layout** to download as JSON.
 
 <!-- Screenshot: Export layout modal -->
+
+---
+
+## 11. Import Layout
+
+You can import a saved or shared layout file to restore the dashboard.
+
+* Open the **Layout menu** in the Sidebar.
+* Click **Import Layout** and choose a JSON file.
+* The whole dashboard will update to match the imported layout.
+
+<!-- Screenshot: Import layout modal -->
+
+---
+
+## 12. Reset Layout to Default
+
+If you want to clear your changes and start fresh:
+
+* Open the **Layout menu**.
+* Select **Reset Layout**.
+* The dashboard will return to its default configuration.
+
+<!-- Screenshot: Reset layout confirmation -->
+
+---
+
+## 13. Add a Plugin
+
+Plugins extend the available figure types. To add a plugin:
+
+* Open the **Plugin Management Modal** in the Sidebar.
+* Click **Add Plugin**.
+* Paste the plugin’s CDN URL (ES bundle recommended).
+* Confirm to load.
+
+<!-- Screenshot: Add plugin modal -->
+
+---
+
+## 14. Remove a Plugin
+
+To unload a plugin:
+
+* Open the **Plugin Management Modal**.
+* Select the plugin in the list.
+* Click **Remove**.
+
+The figures already placed remain, but new ones from this plugin cannot be added.
+
+<!-- Screenshot: Remove plugin option -->
+
+---
+
+## 15. Reset Plugins to Default
+
+You can restore the default plugin set shipped with the DQM Webpage:
+
+* Open the **Plugin Management Modal**.
+* Click **Reset Plugins**.
+* The system reloads only the default plugin list.
+
+<!-- Screenshot: Reset plugins confirmation -->
 
 ---
