@@ -1,122 +1,54 @@
 # Figures
 
-Figures are the core visual components of the DQM Webpage Frontend. They render plots, tables, or textual elements, support configurable settings, and update dynamically from backend data sources.
+Figures are the **core visual components** of the DQM Webpage Frontend. They render plots, tables, or textual elements, support configurable settings, and update dynamically from backend data sources.
 
 ---
 
 ## Class Hierarchy
 
-Figures are implemented in `src/figures/` with the following layered design:
+Figures live in `src/figures/` and follow a layered design:
 
 * **`BaseFigure`**
-  React base class. Provides:
-
-  * Schema definition and application (`settingSchema`).
-  * Type-aware coercion and equality (`coerceValue`, `isEqual`).
-  * Automatic correction of invalid settings.
-  * Serialization (`toJSON`).
+  Provides schema + settings logic, validation, and serialization.
 
 * **`Figure`** (extends `BaseFigure`)
-  Adds subscription logic to the `DataFetchManager`. Handles:
-
-  * Single-source (`getDataUrl`) and multi-source (`getDataUrls`) data streams.
-  * Automatic polling based on `updateFrequency`.
-  * Error handling and retry buttons.
+  Adds subscription logic to the **DataFetchManager** for single or multi-source data.
 
 * **`Table`** (extends `Figure`)
-  Base class for tabular displays. Override `render()` with custom table logic.
+  Specializes for tabular data.
 
 * **`Plot`** (extends `Figure`)
-  Wraps `react-plotly.js`. Provides:
-
-  * `initPlot(data)` for initial layout/data.
-  * `updatePlot(data)` for incremental updates.
-  * Automatic revision control to preserve interactive state (zoom/pan).
-
-* **Custom Figures**
-  Extend one of the above to create specialized components (e.g. `Label`, waveform traces, histograms).
+  Wraps **`react-plotly.js`** for plots, with built-in revision control.
 
 ---
 
-## Lifecycle
+## Examples
 
-Every figure follows the React lifecycle with settings validation and data subscription:
-
-1. **Constructor** – assigns ID, title, settings, and initializes state.
-2. **componentDidMount** – subscribes to data sources via `DataFetchManager`.
-3. **componentDidUpdate** – validates/corrects settings, checks for changed URLs or update frequency, resubscribes if needed.
-4. **componentWillUnmount** – unsubscribes from all data sources.
-5. **render** – produces the UI (text, table, Plotly plot, etc.).
-
-Update timing is controlled by the `updateFrequency` setting (in seconds).
+Each base class is demonstrated with one canonical example.
 
 ---
 
-## Settings System
-
-Figures define settings using a schema with `SettingTypes` (`INT`, `NUMBER`, `STRING`, `BOOLEAN`, `ARRAY`, `OBJECT`, `COLOR`).
-
-Example schema:
-
-```js
-static get settingSchema() {
-  return {
-    text: {
-      type: SettingTypes.STRING,
-      default: 'Hello world',
-      label: 'Label Text',
-      onChange: 'onTextUpdate',
-    },
-    fontSize: {
-      type: SettingTypes.NUMBER,
-      default: 16,
-      label: 'Font Size (px)',
-      onChange: 'onStyleUpdate',
-    },
-    color: {
-      type: SettingTypes.COLOR,
-      default: 'rgba(0,0,0,1)',
-      label: 'Text Color',
-      onChange: 'onStyleUpdate',
-    },
-  };
-}
-```
-
-The **SettingsMenu** automatically builds UI controls from these definitions.
-`BaseFigure` ensures invalid inputs are coerced into valid defaults.
-
----
-
-## Example: Label Figure
-
-Minimal editable text component extending `BaseFigure`:
+### 1. BaseFigure Extension (Label)
 
 ```jsx
+import React from 'react';
 import BaseFigure from './BaseFigure.jsx';
 import SettingTypes from '../enums/SettingTypes.js';
 
 export default class Label extends BaseFigure {
+  // Human-readable and internal registry names
   static displayName = 'Label';
   static name = 'Label';
 
+  // Settings schema: defines editable properties (with types and defaults)
   static get settingSchema() {
     return {
-      text: {
-        type: SettingTypes.STRING,
-        default: 'Click to edit label...',
-        label: 'Label Text',
-        onChange: 'onTextUpdate',
-      },
-      fontSize: {
-        type: SettingTypes.NUMBER,
-        default: 16,
-        label: 'Font Size (px)',
-        onChange: 'onStyleUpdate',
-      },
+      text: { type: SettingTypes.STRING, default: 'Click to edit label...', label: 'Label Text' },
+      fontSize: { type: SettingTypes.NUMBER, default: 16, label: 'Font Size (px)' },
     };
   }
 
+  // Render uses the coerced/validated settings
   render() {
     return (
       <div style={{ fontSize: this.settings.fontSize }}>
@@ -127,11 +59,15 @@ export default class Label extends BaseFigure {
 }
 ```
 
+**What this shows:**
+
+* How to extend `BaseFigure` directly.
+* How to define a schema (`text`, `fontSize`).
+* How to render settings without backend data.
+
 ---
 
-## Example: Table Figure
-
-Custom table extending `Table`:
+### 2. Table Extension (no backend source)
 
 ```jsx
 import Table from './Table';
@@ -140,13 +76,12 @@ export default class SimpleTable extends Table {
   static displayName = 'Simple Table';
   static name = 'SimpleTable';
 
-  render() {
-    const rows = [
-      ['ID', 'Value'],
-      [1, 42],
-      [2, 73],
-    ];
+  // Disable data fetching: this table is static
+  getDataUrl() { return 'None'; }
 
+  // Render generates rows directly (no backend input)
+  render() {
+    const rows = [['ID', 'Value'], [1, 42], [2, 73]];
     return (
       <table>
         <tbody>
@@ -162,11 +97,15 @@ export default class SimpleTable extends Table {
 }
 ```
 
+**What this shows:**
+
+* How to extend `Table`.
+* How to disable fetching (`getDataUrl → 'None'`).
+* How to build a minimal table UI.
+
 ---
 
-## Example: Plot Figure
-
-Plotly-based figure extending `Plot`:
+### 3. Plot Extension (no backend source)
 
 ```jsx
 import Plot from './Plot';
@@ -175,151 +114,167 @@ export default class SinePlot extends Plot {
   static displayName = 'Sine Plot';
   static name = 'SinePlot';
 
+  // No backend data: generate internally
+  getDataUrl() { return 'None'; }
+
+  // First render: static sine curve
   initPlot() {
     const x = Array.from({ length: 100 }, (_, i) => i / 10);
-    const y = x.map(val => Math.sin(val));
+    const y = x.map(v => Math.sin(v));
     return {
       data: [{ x, y, type: 'scatter', mode: 'lines', marker: { color: 'blue' } }],
       layout: { title: 'Sine Wave', xaxis: { title: 'X' }, yaxis: { title: 'sin(X)' } },
     };
   }
 
+  // Subsequent updates: sine wave that shifts over time
   updatePlot() {
     const x = Array.from({ length: 100 }, (_, i) => i / 10);
-    const y = x.map(val => Math.sin(val + Date.now() / 1000));
-    return {
-      data: [{ x, y, type: 'scatter', mode: 'lines', marker: { color: 'blue' } }],
-      layout: undefined, // preserve layout
-    };
+    const y = x.map(v => Math.sin(v + Date.now() / 1000));
+    return { data: [{ x, y, type: 'scatter', mode: 'lines', marker: { color: 'blue' } }] };
   }
 }
 ```
 
+**What this shows:**
+
+* How to extend `Plot`.
+* `initPlot` for first render, `updatePlot` for animation.
+* No backend fetching needed.
+
 ---
 
-## Multi-Source Figures
-
-Some figures need to combine multiple backend sources into a single visualization.
-To enable this, override `getDataUrls()` instead of `getDataUrl()`:
-
-* **Single source** → `Figure` uses `subscribe(url, ...)`.
-* **Multi source** → `Figure` uses `subscribeMultiple([urls], ...)`.
-
-The manager delivers a `dataMap` (URL → data) and `errorMap` (URL → error). The figure can then decide how to combine them.
-
-### Example: Multi-Source Plot
+### 4. Plot Extension (single backend source)
 
 ```jsx
 import Plot from './Plot';
+import SettingTypes from '../enums/SettingTypes.js';
 
-export default class DualSourcePlot extends Plot {
-  static displayName = 'Dual Source Plot';
-  static name = 'DualSourcePlot';
+export default class NaluWaveformTraces extends Plot {
+  static displayName = 'Nalu Waveform Traces';
+  static name = 'NaluWaveformTraces';
 
-  getDataUrls() {
-    return [
-      'http://localhost/api/data/source1',
-      'http://localhost/api/data/source2'
-    ];
+  // Schema adds user-selectable channel + backend data URL
+  static get settingSchema() {
+    return {
+      ...super.settingSchema,
+      selectedChannel: { type: SettingTypes.INT, default: 0, label: 'Channel #' },
+      dataUrl: {
+        type: SettingTypes.STRING,
+        default: 'http://127.0.0.1:8000/api/json_path?last=1&json_path=/data_products/NaluWaveformCollection',
+        label: 'Data URL',
+      },
+    };
   }
 
-  onMultiDataReceived(dataMap) {
-    const x = dataMap['http://localhost/api/data/source1']?.x || [];
-    const y = dataMap['http://localhost/api/data/source2']?.y || [];
-    this.setState({
-      data: [{ x, y, type: 'scatter', mode: 'lines+markers' }],
-      layout: { title: 'Dual Source Sync Plot' },
-      revision: this.state.revision + 1,
-    });
+  // Convert raw JSON into a single Plotly trace
+  buildTrace(raw) {
+    const wf = raw?.data?.arr?.find(w => w.channel_num === this.settings.selectedChannel);
+    if (!wf) return null;
+    return { type: 'scatter', mode: 'lines', x: wf.trace.map((_, i) => i), y: wf.trace };
+  }
+
+  // First render
+  initPlot(json) {
+    const t = this.buildTrace(json);
+    return { data: t ? [t] : [], layout: { xaxis: { title: 'Sample' }, yaxis: { title: 'ADC' } } };
+  }
+
+  // Subsequent updates reuse layout
+  updatePlot(json) {
+    const t = this.buildTrace(json);
+    return { data: t ? [t] : [], layout: undefined };
   }
 }
 ```
 
----
+**What this shows:**
 
-Here’s a rewritten section that explains **fetching/updating** as a whole, with the right emphasis:
-
----
-
-## Data Fetching and Updates
-
-All figures get their data from the **`DataFetchManager`**, which handles subscriptions, caching, error handling, and refresh intervals. How much of this you need to deal with depends on which base class you extend:
-
-* **Simple plots (`Plot`)**
-
-  * Subclasses only need to implement `initPlot(data)` (first render) and `updatePlot(data)` (subsequent updates).
-  * The `Figure` base class (which `Plot` extends) automatically manages data subscriptions, refresh intervals, error states, and retries.
-  * Most figures can stop here — the fetching machinery is abstracted away.
-
-* **Custom/complex figures (`Figure`)**
-
-  * If you extend directly from `Figure`, you may need to handle the update callbacks yourself (`onDataReceived`, `onMultiDataReceived`, `onDataError`, etc.).
-  * This gives full control when a visualization needs to coordinate multiple sources, synchronize streams, or manage unusual data flow.
+* How to extend `Plot` with one backend data source.
+* Schema combining frontend settings (`selectedChannel`) with URL.
+* How to build traces from JSON data.
 
 ---
 
-### How Fetching Works
+### 5. Plot Extension (multi backend sources)
 
-1. **Subscription**
+```jsx
+import Plot from './Plot';
+import SettingTypes from '../../enums/SettingTypes';
 
-   * Figures subscribe to one or more URLs with a requested `updateFrequency`.
-   * `DataFetchManager` tracks all subscribers and the URLs they depend on.
+export default class MultiSourceExample extends Plot {
+  static displayName = 'Multi-Source Example';
+  static name = 'MultiSourceExample';
 
-2. **Caching**
+  // Schema: multiple URLs, plus update frequency
+  static get settingSchema() {
+    return {
+      dataUrls: {
+        type: SettingTypes.ARRAY,
+        default: [
+          'http://127.0.0.1:8000/api/json_path?last=1&json_path=/data_products/ChannelIntegralHistogramCollection',
+          'http://127.0.0.1:8000/api/json_path?last=1&json_path=/data_products/NaluWaveformCollection',
+        ],
+        label: 'Data URLs (multi-source)',
+      },
+      updateFrequency: { type: SettingTypes.NUMBER, default: 2, label: 'Update Interval (s)' },
+    };
+  }
 
-   * Each URL keeps a cache of the last response (data or error).
-   * New figures get an immediate callback if cached data exists.
+  // Figure declares it needs multiple sources
+  getDataUrls() { return this.settings.dataUrls || []; }
 
-3. **Intervals**
+  // Build both subplots from their respective data
+  initPlot(dataMap) {
+    const [histUrl, waveUrl] = this.settings.dataUrls;
+    const hist = this.parseHistogram(dataMap[histUrl]?.data);
+    const wave = this.parseWaveform(dataMap[waveUrl]?.data);
 
-   * The manager sets timers to fetch URLs at the required cadence.
-   * Interval strategy depends on the global fetch mode (sync vs async).
+    const traces = [];
+    if (hist) traces.push({ ...hist, xaxis: 'x1', yaxis: 'y1', line: { color: 'steelblue' } });
+    if (wave) traces.push({ ...wave, xaxis: 'x2', yaxis: 'y2', line: { color: 'darkorange' } });
 
-4. **Callbacks**
+    return {
+      data: traces,
+      layout: {
+        grid: { rows: 2, columns: 1, pattern: 'independent' },
+        xaxis: { title: 'Integral bins' },
+        yaxis: { title: 'Counts' },
+        xaxis2: { title: 'Sample index' },
+        yaxis2: { title: 'ADC value' },
+      },
+    };
+  }
 
-   * Data or errors are pushed back into each figure via `onDataReceived` (single source) or `onMultiDataReceived` (multi source).
-   * Figures decide how to render or combine that data.
+  updatePlot(dataMap) { return this.initPlot(dataMap); }
 
-5. **Force Updates**
+  // Helpers: interpret histogram + waveform JSON into Plotly-friendly format
+  parseHistogram(histList) {
+    if (!histList?.arr?.length) return null;
+    const h = histList.arr[0];
+    const nbins = h.fXaxis.fNbins;
+    const xmin = h.fXaxis.fXmin;
+    const xmax = h.fXaxis.fXmax;
+    const binWidth = (xmax - xmin) / nbins;
+    return {
+      x: Array.from({ length: nbins }, (_, i) => xmin + i * binWidth),
+      y: h.fArray.slice(1, nbins + 1),
+      name: h.fTitle || h.fName || 'Histogram',
+    };
+  }
 
-   * Figures can call `refreshData()` to bypass the interval and fetch immediately.
-
----
-
-### Sync vs Async Modes
-
-The fetch manager supports two global scheduling strategies:
-
-* **Sync Mode (default)**
-
-  * Each unique URL is fetched on **one shared interval**.
-  * Interval = the fastest requested update rate across all subscribers.
-  * Ensures coordinated updates when multiple figures depend on the same data.
-  * Reduces backend load (one request per URL per interval).
-  * Some figures may receive updates more often than they asked for.
-
-* **Async Mode**
-
-  * Each subscriber runs its **own interval**, even if URLs overlap.
-  * Figures update exactly at their requested frequency.
-  * Backend sees more requests if many figures share the same URL.
-  * Figures refresh independently and may appear slightly out of phase.
-
-Switching is global:
-
-```js
-dataFetchManager.setMode('sync');   // coordinated updates
-dataFetchManager.setMode('async');  // independent updates
+  parseWaveform(waveList) {
+    if (!waveList?.arr?.length) return null;
+    const wf = waveList.arr[0];
+    return { x: wf.trace.map((_, i) => i), y: wf.trace, name: `Waveform ch ${wf.channel_num}` };
+  }
+}
 ```
 
-By default, a **sync/desync toggle** is available in the sidebar. Async mode is powerful for testing or unusual workflows, but can put extra load on the backend.
+**What this shows:**
 
----
-
-## Local Registration
-
-* Figures in `src/figures/` are auto-registered at startup by **FigureRegistry** (`src/services/FigureRegistry.js`).
-* Each must export a default class with unique `name` and `displayName`.
-* Plugins in `src/plugins/` can also contribute new figures via the **PluginManagementService**.
+* How to extend `Plot` with multiple backend sources.
+* `getDataUrls` replaces `getDataUrl`.
+* Data combined into **two independent subplots** (histogram + waveform).
 
 ---
