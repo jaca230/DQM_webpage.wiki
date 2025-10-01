@@ -19,7 +19,7 @@ The plugin system allows the DQM Webpage Frontend to be extended dynamically at 
 
 ## Example Plugin (Starting Point)
 
-For new development, start from the minimal template repository:
+For new development, start from from cloning the minimal template repository:
 
 **DQM_webpage_example_plugin**: [https://github.com/jaca230/DQM_webpage_example_plugin](https://github.com/jaca230/DQM_webpage_example_plugin)
 
