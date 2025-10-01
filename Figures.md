@@ -188,7 +188,7 @@ export default class NaluWaveformTraces extends Plot {
 
 * How to extend `Plot` with one backend data source.
 * Implementing custom settings (channel # setting and overriding default data URL)
-* Note: be sure to not touch the layout on `updatePlot`, otherwise things like plot zoom settings will not save!
+* Note: be sure to not touch the layout on `updatePlot`, otherwise things like plot zoom settings will be overwritten on every data update!
 
 ---
 
