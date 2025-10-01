@@ -318,7 +318,7 @@ For **rapid iteration or hotfixes**, you don’t need to build a plugin at all:
 
 3. Any figure placed in this folder is **auto-registered** at startup and will appear in the **figure dropdown** in the Sidebar.
 
-This approach is ideal for **fast debugging or prototyping**. Once the figure design stabilizes, you can migrate it into a standalone plugin for reuse, sharing, or versioning. See the [Figures](./Figures) page for more information on making a new figure.
+This approach is ideal for **fast debugging or prototyping**. Once the figure design stabilizes, you can migrate it into a standalone plugin for reuse, sharing, or versioning. This migration is often as simple as copying the class and making it the returned class of the figure factory function in your plugin. See the [Figures](./Figures) page for more information on making a new figure.
 
 ---
 
