@@ -126,11 +126,12 @@ The **entire dashboard layout** (all tabs, figures, and positions) can be export
 
 You can import a saved or shared layout file to restore the dashboard.
 
-* Open the **Layout menu** in the Sidebar.
-* Click **Import Layout** and choose a JSON file.
-* The whole dashboard will update to match the imported layout.
+* Click **Manage Layout** on the sidebar.
+* In the pop-up modal, under **Layout Actions** click **Import Layout**.
+* A file explorer window should appear; select and open appropriate layout JSON file.
+* A new layout should appear with the data specified by the imported JSON file.
 
-<!-- Screenshot: Import layout modal -->
+![ezgif-7b27c79b0cbcb9](https://github.com/user-attachments/assets/5c1dcec1-8ea8-4103-9e66-4872c1bbc8a5)
 
 ---
 
@@ -138,11 +139,11 @@ You can import a saved or shared layout file to restore the dashboard.
 
 If you want to clear your changes and start fresh:
 
-* Open the **Layout menu**.
-* Select **Reset Layout**.
-* The dashboard will return to its default configuration.
+* Click **Manage Layout** on the sidebar.
+* In the pop-up modal, under **Layout Actions** click **Reset to Default**.
+* The layout that appears is dependent on the default layout specified by the host. See the [default layout info page](./Dashboard-Layout#default-layout)
 
-<!-- Screenshot: Reset layout confirmation -->
+![ezgif-7b971dbc34b348](https://github.com/user-attachments/assets/9c327cd9-0763-463f-bd0a-b76c550e0b11)
 
 ---
 
