@@ -89,10 +89,11 @@ The dashboard supports multiple tabs, managed by the **TabsBar** at the top.
 
 Tabs can be exported individually to share or reuse layouts.
 
-* Open the **Tabs menu** for the current tab.
-* Select **Export Tab** to download the configuration as JSON.
+* Click **Manage Layout** on the sidebar.
+* In the pop-up modal, under **Current Tab Actions** click **Export Current Tab**.
+* A JSON file will begin downloading, this file can be shared with other webpage users and imported.
 
-<!-- Screenshot: Export tab modal -->
+![ezgif-7f034a9cf9c405](https://github.com/user-attachments/assets/6c8bd6d8-1683-4443-9f14-5c653940720d)
 
 ---
 
