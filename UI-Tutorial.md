@@ -57,7 +57,7 @@ Every tile has a title bar. To rename a figure:
 2. Type a new name.
 3. Press Enter to save.
 
-<!-- Screenshot: Editing a figure title -->
+![ezgif-66340a20210e2d](https://github.com/user-attachments/assets/e57784e1-3de3-46b1-81d6-deb39633ab9a)
 
 ---
 
