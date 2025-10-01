@@ -61,7 +61,7 @@ Includes tutorials for:
 
 ---
 
-## 🛠 UI Tutorial
+## UI Tutorial
 
 Step-by-step walkthrough of the frontend UI with GIFs/screenshots:
 
