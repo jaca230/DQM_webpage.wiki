@@ -151,12 +151,11 @@ If you want to clear your changes and start fresh:
 
 Plugins extend the available figure types. To add a plugin:
 
-* Open the **Plugin Management Modal** in the Sidebar.
 * Click **Add Plugin**.
-* Paste the plugin’s CDN URL (ES bundle recommended).
-* Confirm to load.
+* Paste the plugin’s CDN URL (ES bundle recommended). The [plugin system page](./Plugin-System) gives more information on what this URL should look like.
+* Optionally add a description and select load methods.
 
-<!-- Screenshot: Add plugin modal -->
+![ezgif-72ea0ee1a7eb2c](https://github.com/user-attachments/assets/ef1bdf54-c92d-4e9d-b04c-2732f5a5b6a0)
 
 ---
 
