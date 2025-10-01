@@ -1,3 +1,4 @@
+
 # Plugin System
 
 The plugin system allows the DQM Webpage Frontend to be extended dynamically at runtime. Plugins provide new figure types (plots, tables, or other visual components) without modifying the core application code.
@@ -13,6 +14,16 @@ The plugin system allows the DQM Webpage Frontend to be extended dynamically at 
   * The **base classes** (`Figure`, `Plot`, `Table`, `StaticFigure`, `SettingTypes`).
 * Once registered, these new figures become available in the **Sidebar** for adding to dashboards.
 * Plugins are designed to be developed and published independently of the main repository.
+
+---
+
+## Example Plugin (Starting Point)
+
+For new development, start from the minimal template repository:
+
+👉 **DQM_webpage_example_plugin**: [https://github.com/jaca230/DQM_webpage_example_plugin](https://github.com/jaca230/DQM_webpage_example_plugin)
+
+It shows the recommended layout (`figures/`, `index.js`, `dist/`), simple plot/table/label examples, a Rollup build that emits both `.es.js` and `.iife.js`, and a clean `package.json` you can rename and version.
 
 ---
 
@@ -37,9 +48,53 @@ my-figure-plugin/
 
 **Key points:**
 
-* Each figure is defined in `figures/` as a factory function that returns a class extending from a base figure (`Plot`, `Table`, etc.).
+* Each figure is defined in `figures/` as a **factory function** that returns a class extending from a base figure (`Plot`, `Table`, etc.).
 * `index.js` gathers these figures and registers them.
 * Bundles in `dist/` are built using **Rollup** and published for use by the frontend.
+
+---
+
+## Factory Injection (Why factories, not raw classes?)
+
+Factories let the host app **inject** its own base classes at runtime:
+
+```js
+// figures/MyPlot.jsx
+export default function makeMyPlot({ Plot, SettingTypes }) {
+  return class MyPlot extends Plot {
+    static displayName = 'My Example Plot';
+    static name = 'MyPlot';
+
+    static get settingSchema() {
+      return {
+        ...super.settingSchema,
+        dataUrl: {
+          type: SettingTypes.STRING,
+          default: 'http://localhost/api/my_data',
+          label: 'Data URL',
+          onChange: 'onUpdateTick',
+        },
+      };
+    }
+
+    initPlot(json) {
+      return {
+        data: [{ x: json.time || [], y: json.value || [], type: 'scatter', mode: 'lines' }],
+        layout: { title: 'My Example Plot' },
+      };
+    }
+
+    updatePlot(json) {
+      return {
+        data: [{ x: json.time || [], y: json.value || [], type: 'scatter', mode: 'lines' }],
+        layout: undefined, // keep layout unchanged
+      };
+    }
+  };
+}
+```
+
+This avoids React/Plot base-class version drift and guarantees compatibility with the running frontend.
 
 ---
 
@@ -72,7 +127,7 @@ if (typeof window !== 'undefined') {
 
 ## Example: Nalu Plots Plugin
 
-The [`[nalu_plots](https://chatgpt.com/g/g-p-68db845deeb0819182a71242b317c151-dqm-webpage/frontend_figure_plugins/nalu_plots)`](../frontend_figure_plugins/nalu_plots) plugin defines multiple figures, each built as a factory function:
+The [`[[nalu_plots](https://chatgpt.com/g/g-p-68db845deeb0819182a71242b317c151-dqm-webpage/frontend_figure_plugins/nalu_plots)](https://chatgpt.com/g/g-p-68db845deeb0819182a71242b317c151-dqm-webpage/frontend_figure_plugins/nalu_plots)`](../frontend_figure_plugins/nalu_plots) plugin defines multiple figures, each built as a factory function:
 
 * **`NaluIntegralHistogram`** – Histogram view of integrals from a channel.
 * **`NaluTimingTable`** – Table of timing/throughput metrics.
@@ -217,9 +272,8 @@ When loading a plugin, the frontend tries one of the following:
 * **ES Module (`ES`)**: Create a blob URL, dynamically import the bundle, and call its default export.
 * **Eval (`eval`)**: Evaluate the code and call the global `PluginRegister`.
 * **Script (`script`)**: Inject the code as a `<script>` tag and access `PluginRegister`.
+  **Note:** the **script** loading path is currently broken; prefer **ES** (recommended) or **eval** as a fallback.
 
 If one method fails, the loader may fall back to another.
 
 ---
-
-
