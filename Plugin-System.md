@@ -21,7 +21,7 @@ The plugin system allows the DQM Webpage Frontend to be extended dynamically at 
 
 For new development, start from the minimal template repository:
 
-👉 **DQM_webpage_example_plugin**: [https://github.com/jaca230/DQM_webpage_example_plugin](https://github.com/jaca230/DQM_webpage_example_plugin)
+**DQM_webpage_example_plugin**: [https://github.com/jaca230/DQM_webpage_example_plugin](https://github.com/jaca230/DQM_webpage_example_plugin)
 
 It shows the recommended layout (`figures/`, `index.js`, `dist/`), simple plot/table/label examples, a Rollup build that emits both `.es.js` and `.iife.js`, and a clean `package.json` you can rename and version.
 
