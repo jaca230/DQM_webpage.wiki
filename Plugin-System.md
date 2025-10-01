@@ -100,13 +100,27 @@ This avoids React/Plot base-class version drift and guarantees compatibility wit
 
 ## Registration Function
 
+```js
+// The PluginLoader passes these base classes into every plugin:
+//
+// baseClasses = {
+//   Plot: Plot,             // for Plotly-based figures
+//   Table: Table,           // for tabular figures
+//   Figure: Figure,         // base class with subscription logic
+//   BaseFigure: BaseFigure, // lowest-level class with schema/settings
+//   SettingTypes: SettingTypes, // enum of all supported setting types
+// }
+//
+// When writing your plugin you can unpack whichever ones you need:
+```
+
 Each plugin must export a **default function** that receives `{ registry, baseClasses }`:
 
 ```js
 import makeMyPlot from './figures/MyPlot.jsx';
 
 export default function register({ registry, baseClasses }) {
-  const { Plot, SettingTypes } = baseClasses;
+  const { Plot, Table, Figure, BaseFigure, SettingTypes } = baseClasses;
 
   const MyPlot = makeMyPlot({ Plot, SettingTypes });
 
