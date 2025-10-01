@@ -175,12 +175,11 @@ You can export the current list of plugins (with their URLs and metadata) as a J
 
 You can re-import a plugin list JSON file to restore a previous setup.
 
-* Open the **Plugin Management Modal**.
-* Click **Import Plugins**.
-* Choose the exported JSON file.
-* All listed plugins will be reloaded.
+* Click **Manage Plugins**.
+* Under **Plugin Actions** click **Import Plugins**.
+* A new plugin list should appear with the data specified by the imported JSON file.
 
-<!-- Screenshot: Import plugin list -->
+![ezgif-768dee7448fb4e](https://github.com/user-attachments/assets/3da59bba-fb1a-4d51-8305-0c2d323183fc)
 
 ---
 
