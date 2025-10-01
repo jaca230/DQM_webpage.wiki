@@ -136,7 +136,7 @@ export default class SinePlot extends Plot {
 
 * How to extend `Plot`.
 * `initPlot` for first render, `updatePlot` for animation.
-* No backend fetching needed.
+* How to disable fetching (`getDataUrl → 'None'`).
 
 ---
 
@@ -187,8 +187,8 @@ export default class NaluWaveformTraces extends Plot {
 **What this shows:**
 
 * How to extend `Plot` with one backend data source.
-* Schema combining frontend settings (`selectedChannel`) with URL.
-* How to build traces from JSON data.
+* Implementing custom settings (channel # setting and overriding default data URL)
+* Note: be sure to not touch the layout on `updatePlot`, otherwise things like plot zoom settings will not save!
 
 ---
 
@@ -217,18 +217,14 @@ export default class MultiSourceExample extends Plot {
     };
   }
 
-  // Figure declares it needs multiple sources
-  getDataUrls() { return this.settings.dataUrls || []; }
+  // Declare this figure uses multiple backend sources
+  getDataUrls() { 
+    return this.settings.dataUrls || []; 
+  }
 
-  // Build both subplots from their respective data
+  // Initial render: build layout once + first data traces
   initPlot(dataMap) {
-    const [histUrl, waveUrl] = this.settings.dataUrls;
-    const hist = this.parseHistogram(dataMap[histUrl]?.data);
-    const wave = this.parseWaveform(dataMap[waveUrl]?.data);
-
-    const traces = [];
-    if (hist) traces.push({ ...hist, xaxis: 'x1', yaxis: 'y1', line: { color: 'steelblue' } });
-    if (wave) traces.push({ ...wave, xaxis: 'x2', yaxis: 'y2', line: { color: 'darkorange' } });
+    const traces = this.buildTraces(dataMap);
 
     return {
       data: traces,
@@ -242,7 +238,23 @@ export default class MultiSourceExample extends Plot {
     };
   }
 
-  updatePlot(dataMap) { return this.initPlot(dataMap); }
+  // Updates: only update the data, reuse layout
+  updatePlot(dataMap) {
+    const traces = this.buildTraces(dataMap);
+    return { data: traces, layout: undefined };
+  }
+
+  // Shared trace builder (used by both init and update)
+  buildTraces(dataMap) {
+    const [histUrl, waveUrl] = this.settings.dataUrls;
+    const hist = this.parseHistogram(dataMap[histUrl]?.data);
+    const wave = this.parseWaveform(dataMap[waveUrl]?.data);
+
+    const traces = [];
+    if (hist) traces.push({ ...hist, xaxis: 'x1', yaxis: 'y1', line: { color: 'steelblue' } });
+    if (wave) traces.push({ ...wave, xaxis: 'x2', yaxis: 'y2', line: { color: 'darkorange' } });
+    return traces;
+  }
 
   // Helpers: interpret histogram + waveform JSON into Plotly-friendly format
   parseHistogram(histList) {
@@ -270,7 +282,7 @@ export default class MultiSourceExample extends Plot {
 **What this shows:**
 
 * How to extend `Plot` with multiple backend sources.
-* `getDataUrls` replaces `getDataUrl`.
+* `getDataUrls` replaces `getDataUrl` (MUST be manually overridden for multi URL mode). 
 * Data combined into **two independent subplots** (histogram + waveform).
 
 ---
