@@ -331,7 +331,7 @@ This approach is ideal for **fast debugging or prototyping**. Once the figure de
   npm -v
   ```
 * Basic familiarity with React/JSX
-* Optional: knowledge of [[Plotly.js](https://plotly.com/javascript/)](https://plotly.com/javascript/) for building custom plots
+* Optional: knowledge of [Plotly.js](https://plotly.com/javascript/) for building custom plots
 
 ---
 
