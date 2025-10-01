@@ -378,6 +378,8 @@ my-figure-plugin/
 └── README.md
 ```
 
+where the figures can be replaced/repurposed to be your custom plugin figures.
+
 ---
 
 ## 4. Write a Figure Factory
