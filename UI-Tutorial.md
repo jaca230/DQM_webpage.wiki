@@ -1,7 +1,7 @@
 
 # UI Tutorial
 
-This page walks through the **core UI interactions** of the DQM Webpage frontend. Each step is illustrated with screenshots.
+This page walks through the **core UI interactions** of the DQM Webpage frontend. Each step is illustrated with GIFs and screenshots.
 
 ---
 
