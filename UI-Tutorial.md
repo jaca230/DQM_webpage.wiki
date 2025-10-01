@@ -159,7 +159,32 @@ Plugins extend the available figure types. To add a plugin:
 
 ---
 
-## 14. Remove a Plugin
+## 14. Export Plugin List
+
+You can export the current list of plugins (with their URLs and metadata) as a JSON file.
+
+* Click **Manage Plugins**.
+* Under **Plugin Actions** click **Export Plugins**.
+* A JSON file will begin downloading, this file can be shared with other webpage users and imported.
+
+![ezgif-7f15b6823c741f](https://github.com/user-attachments/assets/c158105c-f3de-4c63-a949-75c3de9d7a59)
+
+---
+
+## 15. Import Plugin List
+
+You can re-import a plugin list JSON file to restore a previous setup.
+
+* Open the **Plugin Management Modal**.
+* Click **Import Plugins**.
+* Choose the exported JSON file.
+* All listed plugins will be reloaded.
+
+<!-- Screenshot: Import plugin list -->
+
+---
+
+## 16. Remove a Plugin
 
 To unload a plugin:
 
@@ -173,7 +198,7 @@ The figures already placed remain, but new ones from this plugin cannot be added
 
 ---
 
-## 15. Reset Plugins to Default
+## 17. Reset Plugins to Default
 
 You can restore the default plugin set shipped with the DQM Webpage:
 
@@ -184,3 +209,4 @@ You can restore the default plugin set shipped with the DQM Webpage:
 <!-- Screenshot: Reset plugins confirmation -->
 
 ---
+
