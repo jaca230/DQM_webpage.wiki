@@ -101,11 +101,12 @@ Tabs can be exported individually to share or reuse layouts.
 
 Previously exported tabs can be re-imported.
 
-* Open the **Tabs menu**.
-* Select **Import Tab** and choose a JSON file.
-* The tab will be added alongside your current tabs.
+* Click **Manage Layout** on the sidebar.
+* In the pop-up modal, under **Current Tab Actions** click **Import Current Tab**.
+* A file explorer window should appear; select and open appropriate tab JSON file.
+* A new tab should appear with the data specified by the imported JSON file.
 
-<!-- Screenshot: Import tab modal -->
+![ezgif-7215dfa1af777c](https://github.com/user-attachments/assets/f59d2e00-67ed-47f6-94c3-5b816abe3b05)
 
 ---
 
