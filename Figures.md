@@ -286,3 +286,34 @@ export default class MultiSourceExample extends Plot {
 * Data combined into **two independent subplots** (histogram + waveform).
 
 ---
+
+## Data Update Modes
+
+The **DataFetchManager** controls how often URLs are fetched and how updates are delivered to figures. Two global scheduling strategies are supported:
+
+### Sync Mode (default)
+
+* Each unique URL is fetched **once per interval**, regardless of how many figures subscribe to it.
+* The interval is the **fastest requested rate** among subscribers.
+* Ensures **coordinated updates** across figures that share the same data.
+* Reduces backend load (no duplicate requests).
+* Some figures may receive updates more frequently than their requested frequency.
+
+### Async Mode
+
+* Each subscriber maintains its **own independent interval**, even if multiple figures use the same URL.
+* Figures update **exactly at their configured frequency**.
+* Allows independent refresh phases (figures may appear slightly out of sync).
+* Increases backend load if many figures subscribe to the same URL.
+
+Switching between modes is global:
+
+```js
+dataFetchManager.setMode('sync');   // coordinated updates (default)
+dataFetchManager.setMode('async');  // independent updates
+```
+
+There is a checkbox on the sidebar that the user can click to toggle between these two modes. The "best practice" strategy is to have the backend webserver throttle users if they request too much data, which can happen in async mode. However, it is also possible to remove the ability for clients to toggle this mode entirely by editting the frontend webserver code.
+
+---
+
