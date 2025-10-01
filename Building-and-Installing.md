@@ -96,7 +96,7 @@ sudo apt install nginx   # Debian/Ubuntu
 sudo yum install nginx   # RHEL/CentOS
 ```
 
-⚠️ You will likely need **sudo privileges** because Nginx writes system-level files (e.g. PID files, `/var/log/nginx/`, `/etc/nginx/`).
+Note: You will likely need **sudo privileges** because Nginx writes system-level files (e.g. PID files, `/var/log/nginx/`, `/etc/nginx/`).
 
 If you don’t have root access, you can still run Nginx in **non-root mode** using a local prefix (as in `scripts/nginx/run.sh`), but global installs typically require root.
 
