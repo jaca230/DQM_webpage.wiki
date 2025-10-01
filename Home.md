@@ -15,7 +15,7 @@ Learn how to install dependencies, run a development server, and deploy the fron
 
 ---
 
-## 🖥 Dashboard
+## Dashboard
 
 The dashboard is the main interface:
 
