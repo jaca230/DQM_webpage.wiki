@@ -43,7 +43,7 @@ The **Dashboard** is the central interface of the DQM Webpage Frontend. It manag
 
 Persistence is handled by the **`StorageManager`** (`src/services/StorageManager.js`):
 
-* Layout state is saved automatically and restored on reload.
+* Layout state is saved automatically and restored on reload. It is stored in your browser's local storage for that address. 
 * Operations:
 
   * **Export Layout** → save current layout as JSON.
