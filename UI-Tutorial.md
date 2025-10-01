@@ -27,14 +27,13 @@ The Sidebar on the left can be toggled to give more space to the dashboard grid.
 ---
 
 ## 3. Add a Figure from the Dropdown
+ 
+1. A dropdown menu will list all available figure types (Plots, Tables, Labels, etc.). You can type to query from the list and select a figure.
+2. In the Sidebar, click **Add Figure**.
+3. The figure should appear in the top leftmost available space.
 
-1. In the Sidebar, click **Add Figure**.
-2. A dropdown menu will list all available figure types (Plots, Tables, Labels, etc.).
-3. Select a figure to add it to the current tab.
+![ezgif-62bebeaddfe725](https://github.com/user-attachments/assets/ffd938af-e8a7-4ea4-bced-b66ed95bfe25)
 
-<!-- Screenshot: Add Figure dropdown open -->
-
-<!-- Screenshot: A new figure tile added -->
 
 ---
 
