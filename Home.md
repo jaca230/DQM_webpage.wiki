@@ -84,7 +84,3 @@ Step-by-step walkthrough of the frontend UI with GIFs/screenshots:
 
 ---
 
-## License
-
-MIT License — see [LICENSE](../LICENSE).
-
