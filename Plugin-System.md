@@ -292,6 +292,19 @@ If one method fails, the loader may fall back to another.
 
 ---
 
+## Default Plugins
+
+* The set of **default plugins** is defined in `src/resources/defaultPlugins.json`.
+* This file lists plugin URLs and metadata that are automatically loaded when the dashboard first starts.
+* Like the default layout, this ensures every new client begins with a working set of figures without manual configuration.
+* Operations available in the UI (via the Plugin Management Modal):
+  * **Reset to Default** → reload the default plugin list from `defaultPlugins.json`.
+* The easiest way to generate this list is to use the UI to create a list of plugins, then export that list.
+
+Server hosts should configure `defaultPlugins.json` to point to stable, versioned plugin bundles (e.g., via jsDelivr URLs with tagged releases) so that dashboards always start with the correct figure types for the experiment.
+
+---
+
 # Step-by-Step: Building Your Own Plugin
 
 This tutorial shows how to create a new plugin from scratch, package it with Rollup, and load it into the DQM Webpage frontend.
