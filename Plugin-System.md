@@ -141,7 +141,7 @@ if (typeof window !== 'undefined') {
 
 ## Example: Nalu Plots Plugin
 
-The [`[[nalu_plots](https://chatgpt.com/g/g-p-68db845deeb0819182a71242b317c151-dqm-webpage/frontend_figure_plugins/nalu_plots)](https://chatgpt.com/g/g-p-68db845deeb0819182a71242b317c151-dqm-webpage/frontend_figure_plugins/nalu_plots)`](../frontend_figure_plugins/nalu_plots) plugin defines multiple figures, each built as a factory function:
+The [nalu_plots](https://github.com/jaca230/DQM_webpage_nalu_plots_plugin) plugin defines multiple figures, each built as a factory function:
 
 * **`NaluIntegralHistogram`** – Histogram view of integrals from a channel.
 * **`NaluTimingTable`** – Table of timing/throughput metrics.
