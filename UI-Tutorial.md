@@ -44,9 +44,8 @@ Figures live inside **tiles** that can be arranged freely.
 * Click and drag a tile to reposition it in the grid.
 * Drag the tile edges/corners to resize it.
 
-<!-- Screenshot: Dragging a figure tile -->
+![ezgif-60a4f124d48bd0](https://github.com/user-attachments/assets/b01506c9-4ab3-44ba-ab21-3410a19a28be)
 
-<!-- Screenshot: Resizing a figure tile -->
 
 ---
 
