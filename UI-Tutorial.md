@@ -81,6 +81,8 @@ The dashboard supports multiple tabs, managed by the **TabsBar** at the top.
 * To rename a tab: double-click its name.
 * To delete a tab: click the **x** on that tab.
 
+![ezgif-7dc0d94d292890](https://github.com/user-attachments/assets/f5a0235e-2aed-45ac-b1a0-3a37c3bcdc9c)
+
 ---
 
 ## 8. Export a Tab
