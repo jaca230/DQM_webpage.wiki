@@ -28,9 +28,9 @@ The Sidebar on the left can be toggled to give more space to the dashboard grid.
 
 ## Add a Figure from the Dropdown
  
-1. A dropdown menu will list all available figure types (Plots, Tables, Labels, etc.). You can type to query from the list and select a figure.
-2. In the Sidebar, click **Add Figure**.
-3. The figure should appear in the top leftmost available space.
+* A dropdown menu will list all available figure types (Plots, Tables, Labels, etc.). You can type to query from the list and select a figure.
+* In the Sidebar, click **Add Figure**.
+* The figure should appear in the top leftmost available space.
 
 ![ezgif-62bebeaddfe725](https://github.com/user-attachments/assets/ffd938af-e8a7-4ea4-bced-b66ed95bfe25)
 
@@ -53,9 +53,9 @@ Figures live inside **tiles** that can be arranged freely.
 
 Every tile has a title bar. To rename a figure:
 
-1. Double-click the title.
-2. Type a new name.
-3. Press Enter to save.
+* Double-click the title.
+* Type a new name.
+* Press Enter to save.
 
 ![ezgif-66340a20210e2d](https://github.com/user-attachments/assets/e57784e1-3de3-46b1-81d6-deb39633ab9a)
 
@@ -70,6 +70,17 @@ Each figure has customizable settings (data URLs, channel numbers, styles, etc.)
 
 ![ezgif-65ad84e983fdc5](https://github.com/user-attachments/assets/0caceae3-4625-4532-9349-5f1c74d08dcf)
 
+
+---
+
+## Delete a Figure
+
+Each figure can be deleted.
+
+* Click the gear icon in the top left of a figure to open the **SettingsMenu**.
+* Click the delete button in the bottom right.
+
+![ezgif-2b8aea0e2fa5ae](https://github.com/user-attachments/assets/826fb0ba-0705-425a-9a49-1e9a05059fbe)
 
 ---
 
