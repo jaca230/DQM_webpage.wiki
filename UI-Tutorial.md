@@ -5,7 +5,7 @@ This page walks through the **core UI interactions** of the DQM Webpage frontend
 
 ---
 
-## 1. Launch the Dashboard
+## Launch the Dashboard
 
 See [building and installing page](./Building-And-Installing) for details on how to start a development server or make a production build for webserver hosting.
 
@@ -14,7 +14,7 @@ See [building and installing page](./Building-And-Installing) for details on how
 
 ---
 
-## 2. Collapse / Expand the Sidebar
+## Collapse / Expand the Sidebar
 
 The Sidebar on the left can be toggled to give more space to the dashboard grid.
 
@@ -26,7 +26,7 @@ The Sidebar on the left can be toggled to give more space to the dashboard grid.
 
 ---
 
-## 3. Add a Figure from the Dropdown
+## Add a Figure from the Dropdown
  
 1. A dropdown menu will list all available figure types (Plots, Tables, Labels, etc.). You can type to query from the list and select a figure.
 2. In the Sidebar, click **Add Figure**.
@@ -37,7 +37,7 @@ The Sidebar on the left can be toggled to give more space to the dashboard grid.
 
 ---
 
-## 4. Drag & Resize a Figure Tile
+## Drag & Resize a Figure Tile
 
 Figures live inside **tiles** that can be arranged freely.
 
@@ -49,7 +49,7 @@ Figures live inside **tiles** that can be arranged freely.
 
 ---
 
-## 5. Edit a Figure Title
+## Edit a Figure Title
 
 Every tile has a title bar. To rename a figure:
 
@@ -61,7 +61,7 @@ Every tile has a title bar. To rename a figure:
 
 ---
 
-## 6. Open Figure Settings
+## Open Figure Settings
 
 Each figure has customizable settings (data URLs, channel numbers, styles, etc.).
 
@@ -73,7 +73,7 @@ Each figure has customizable settings (data URLs, channel numbers, styles, etc.)
 
 ---
 
-## 7. Create or Delete Tabs
+## Create or Delete Tabs
 
 The dashboard supports multiple tabs, managed by the **TabsBar** at the top.
 
@@ -85,7 +85,7 @@ The dashboard supports multiple tabs, managed by the **TabsBar** at the top.
 
 ---
 
-## 8. Export a Tab
+## Export a Tab
 
 Tabs can be exported individually to share or reuse layouts.
 
@@ -97,7 +97,7 @@ Tabs can be exported individually to share or reuse layouts.
 
 ---
 
-## 9. Import a Tab
+## Import a Tab
 
 Previously exported tabs can be re-imported.
 
@@ -110,7 +110,7 @@ Previously exported tabs can be re-imported.
 
 ---
 
-## 10. Export Layout
+## Export Layout
 
 The **entire dashboard layout** (all tabs, figures, and positions) can be exported.
 
@@ -122,7 +122,7 @@ The **entire dashboard layout** (all tabs, figures, and positions) can be export
 
 ---
 
-## 11. Import Layout
+## Import Layout
 
 You can import a saved or shared layout file to restore the dashboard.
 
@@ -135,7 +135,7 @@ You can import a saved or shared layout file to restore the dashboard.
 
 ---
 
-## 12. Reset Layout to Default
+## Reset Layout to Default
 
 If you want to clear your changes and start fresh:
 
@@ -147,7 +147,7 @@ If you want to clear your changes and start fresh:
 
 ---
 
-## 13. Add a Plugin
+## Add a Plugin
 
 Plugins extend the available figure types. To add a plugin:
 
@@ -159,7 +159,7 @@ Plugins extend the available figure types. To add a plugin:
 
 ---
 
-## 14. Export Plugin List
+## Export Plugin List
 
 You can export the current list of plugins (with their URLs and metadata) as a JSON file.
 
@@ -171,7 +171,7 @@ You can export the current list of plugins (with their URLs and metadata) as a J
 
 ---
 
-## 15. Import Plugin List
+## Import Plugin List
 
 You can re-import a plugin list JSON file to restore a previous setup.
 
@@ -183,29 +183,30 @@ You can re-import a plugin list JSON file to restore a previous setup.
 
 ---
 
-## 16. Remove a Plugin
+## Remove a Plugin
 
 To unload a plugin:
 
-* Open the **Plugin Management Modal**.
-* Select the plugin in the list.
-* Click **Remove**.
+* Click **Manage Plugins**.
+* Under **Installed Plugins** click **Remove** in the top left of plugin you wish to remove.
+* The plugin will no longer be loaded. You will need to refresh to see the results of the removal.
+* NOTE: Figures from this plugin that were already placed will remain. But will stop working properly on refresh.
 
-The figures already placed remain, but new ones from this plugin cannot be added.
-
-<!-- Screenshot: Remove plugin option -->
+![ezgif-2ca2d68cfbab4e](https://github.com/user-attachments/assets/47d3dcf9-33c0-498e-b980-710041b9159e)
 
 ---
 
-## 17. Reset Plugins to Default
+## Reset Plugins to Default
 
 You can restore the default plugin set shipped with the DQM Webpage:
 
-* Open the **Plugin Management Modal**.
-* Click **Reset Plugins**.
-* The system reloads only the default plugin list.
+* Click **Manage Plugins**.
+* Under **Plugin Actions** click **Reset to Default**.
+* The plugin list that appears is dependent on the default plugin list specified by the host. See the [default plugins info page](./Plugin-System#default-plugins).
+* NOTE: Figures from this plugin that were already placed will remain. But will stop working properly on refresh.
 
-<!-- Screenshot: Reset plugins confirmation -->
+![ezgif-29405732970d2a](https://github.com/user-attachments/assets/1fa3eca5-3e80-4764-8adc-6adc5f93bba0)
+
 
 ---
 
