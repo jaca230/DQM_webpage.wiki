@@ -6,6 +6,8 @@ Welcome to the **DQM Webpage Frontend** documentation. This wiki explains how to
 
 The system is a **React-based frontend** that connects to backend APIs (e.g., [ZMQSUB-to-FastAPI](https://github.com/jaca230/ZMQSUB_to_FastAPI)) to visualize live data streams with customizable plots, tables, and layouts.
 
+You can test out a [demo here](https://jaca230.github.io/DQM_webpage/).
+
 ---
 
 ## Getting Started
