@@ -3,6 +3,8 @@
 
 This page walks through the **core UI interactions** of the DQM Webpage frontend. Each step is illustrated with GIFs and screenshots.
 
+You can follow along within the [demo here](https://jaca230.github.io/DQM_webpage/).
+
 ---
 
 ## Launch the Dashboard
